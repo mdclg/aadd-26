@@ -12,6 +12,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
+import org.bson.codecs.pojo.annotations.BsonIgnore;
+
 
 @Entity
 public class Opcion {
@@ -45,7 +47,7 @@ public class Opcion {
 	}
 	
 	// Propiedad calculada
-	
+	@BsonIgnore
 	public int getNumeroVotos() {		
 		return this.votos.size();
 	}

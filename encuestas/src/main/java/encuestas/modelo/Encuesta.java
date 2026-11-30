@@ -20,6 +20,8 @@ import javax.persistence.OneToMany;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
 
+import org.bson.codecs.pojo.annotations.BsonId;
+import org.bson.codecs.pojo.annotations.BsonIgnore;
 import org.hibernate.annotations.GenericGenerator;
 
 import repositorio.Identificable;
@@ -51,6 +53,7 @@ public class Encuesta implements Identificable {
 	@Id
 	@GeneratedValue(generator="uuid")
 	@GenericGenerator(name="uuid", strategy="uuid2")
+	@BsonId // anotación para mongoDB
 	private String id;
 	
 	private String titulo;
@@ -124,7 +127,7 @@ public class Encuesta implements Identificable {
 	}
 	
 	// Propiedad calculada
-	
+	@BsonIgnore
 	public int getNumeroOpciones() {
 		
 		return this.opciones.size();
