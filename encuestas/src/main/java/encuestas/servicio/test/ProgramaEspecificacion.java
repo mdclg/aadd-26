@@ -25,7 +25,7 @@ public class ProgramaEspecificacion {
 
 		System.out.println(repositorioConcreto.getByActivas());
 		//System.out.println("encuestas de juan " + repositorioConcreto.getByVotante("juan@um.es"));
-		//System.out.println("encuesta  sin votos " + repositorioConcreto.getBySinVotos());
+		System.out.println("encuesta  sin votos " + repositorioConcreto.getBySinVotos());
 		//System.out.println("encuesta min opciones "+repositorioConcreto.getByNumeroOpcionesMayorQue(2));
 		//List<Object[]> resultado = repositorioConcreto.getOpcionesPorVotos();
 		//for (Object[] o : resultado) {
